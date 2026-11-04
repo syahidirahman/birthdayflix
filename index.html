@@ -1301,15 +1301,11 @@
           document.getElementById("typewriter-text").innerHTML +=
             textToType.charAt(typeIndex);
           typeIndex++;
-          setTimeout(typeWriter, 40); // Kecepatan ketik (ms)
+          setTimeout(typeWriter, 30);
         }
       }
-      // Mulai ketik setelah animasi intro selesai (3.5 detik)
       setTimeout(typeWriter, 3500);
 
-      // ==========================================
-      // UI BAWAAN LAINNYA (Musik, Modal, dll)
-      // ==========================================
       const audio = new Audio("music/laguku.mp3");
       audio.loop = true;
       audio.volume = 0.5;
