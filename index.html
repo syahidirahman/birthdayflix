@@ -200,7 +200,6 @@
           transform: scaleY(0.3);
         }
       }
-
       .music-wave.paused span {
         animation-play-state: paused;
       }
@@ -233,7 +232,6 @@
         letter-spacing: 1px;
         text-decoration: none;
       }
-
       .nav-links {
         display: flex;
         gap: 24px;
@@ -265,7 +263,6 @@
       .hero-content {
         max-width: 640px;
       }
-
       .hero-badge {
         display: inline-flex;
         align-items: center;
@@ -280,7 +277,6 @@
         border-radius: 3px;
         margin-bottom: 16px;
       }
-
       .hero-title {
         font-family: "Bebas Neue", sans-serif;
         font-size: clamp(48px, 8vw, 92px);
@@ -321,7 +317,6 @@
         max-width: 480px;
         font-weight: 400;
       }
-
       .hero-btns {
         display: flex;
         gap: 12px;
@@ -360,7 +355,6 @@
       .section {
         padding: 0 4% 48px;
       }
-
       .section-label {
         font-family: "Bebas Neue", sans-serif;
         font-size: 22px;
@@ -465,7 +459,6 @@
       .card:hover .card-overlay {
         opacity: 1;
       }
-
       .card-title {
         font-weight: 700;
         font-size: 13px;
@@ -619,7 +612,6 @@
         object-fit: cover;
         display: block;
       }
-
       .modal-body {
         padding: 24px 28px 32px;
       }
@@ -817,7 +809,6 @@
         flex-direction: column;
         gap: 14px;
       }
-
       .wish-card {
         background: var(--card-bg);
         border-left: 3px solid var(--red);
@@ -825,6 +816,7 @@
         padding: 16px 18px;
         animation: slideIn 0.4s ease;
       }
+
       @keyframes slideIn {
         from {
           opacity: 0;
@@ -835,15 +827,27 @@
           transform: translateX(0);
         }
       }
+
       .wish-name {
         font-weight: 700;
         font-size: 14px;
         margin-bottom: 6px;
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .wish-time {
+        font-size: 10px;
+        color: var(--grey);
+        font-weight: 400;
+        letter-spacing: 0.3px;
       }
       .wish-text {
         color: var(--light-grey);
         font-size: 13px;
         line-height: 1.5;
+        word-break: break-word;
       }
 
       #confetti-canvas {
@@ -852,7 +856,6 @@
         pointer-events: none;
         z-index: 1000;
       }
-
       footer {
         text-align: center;
         padding: 40px 4%;
@@ -895,7 +898,6 @@
     </div>
 
     <div id="progress-bar"></div>
-
     <canvas id="confetti-canvas"></canvas>
 
     <div id="music-bar">
@@ -1109,8 +1111,13 @@
 
     <section id="countdown-section" class="reveal">
       <div class="countdown-label">⏱ Rayakan Setiap Detik</div>
-      <h2 class="countdown-title">Sisa Hari Spesialmu</h2>
+      <h2 class="countdown-title">Menuju Hari Spesialmu</h2>
       <div class="countdown-grid">
+        <div class="countdown-item">
+          <span class="countdown-num" id="cd-d">00</span>
+          <div class="countdown-unit">Hari</div>
+        </div>
+        <div class="countdown-sep">:</div>
         <div class="countdown-item">
           <span class="countdown-num" id="cd-h">00</span>
           <div class="countdown-unit">Jam</div>
@@ -1144,7 +1151,9 @@
         ></textarea>
         <button class="wish-submit" onclick="submitWish()">KIRIM UCAPAN</button>
       </div>
-      <div id="wishes-list"></div>
+      <div id="wishes-list">
+        <p style="text-align: center; color: #999">Memuat ucapan...</p>
+      </div>
     </section>
 
     <footer>
@@ -1178,48 +1187,36 @@
       </div>
     </div>
 
+    <!-- ============================================== -->
+    <!-- KUMPULAN SCRIPT UTAMA (BIRTHFLIX & FIREBASE)   -->
+    <!-- ============================================== -->
+
+    <!-- 1. Script UI Bawaan (Musik, Modal, Confetti, Countdown) -->
     <script>
       const audio = new Audio("music/laguku.mp3");
-
       audio.loop = true;
       audio.volume = 0.5;
-
       let isPlaying = false;
 
       function startMusic() {
-        audio.play().catch((err) => {
-          console.log("Autoplay diblokir browser:", err);
-        });
-
+        audio.play().catch((err) => console.log("Autoplay diblokir:", err));
         isPlaying = true;
-
         document.getElementById("music-toggle").textContent = "⏸";
         document.getElementById("music-wave").classList.remove("paused");
       }
-
       function stopMusic() {
         audio.pause();
-
         isPlaying = false;
-
         document.getElementById("music-toggle").textContent = "▶";
         document.getElementById("music-wave").classList.add("paused");
       }
-
       function toggleMusic() {
-        if (isPlaying) {
-          stopMusic();
-        } else {
-          startMusic();
-        }
+        isPlaying ? stopMusic() : startMusic();
       }
-
       document.addEventListener(
         "click",
         () => {
-          if (!isPlaying) {
-            startMusic();
-          }
+          if (!isPlaying) startMusic();
         },
         { once: true },
       );
@@ -1325,18 +1322,13 @@
 
       function openModal(key) {
         const d = modals[key];
-
-        console.log(d);
-
         if (!d) return;
-
         document.getElementById("modal-img").src = d.img;
         document.getElementById("modal-title").textContent = d.title;
         document.getElementById("modal-match").textContent = d.match;
         document.getElementById("modal-year").textContent = d.year;
         document.getElementById("modal-dur").textContent = d.dur;
         document.getElementById("modal-text").textContent = d.text;
-
         document.getElementById("modal").classList.add("open");
         document.body.style.overflow = "hidden";
       }
@@ -1351,6 +1343,7 @@
         if (e.key === "Escape") closeModal();
       });
 
+      // Confetti
       const canvas = document.getElementById("confetti-canvas");
       const ctx = canvas.getContext("2d");
       let particles = [];
@@ -1386,13 +1379,11 @@
           shape: Math.random() > 0.5 ? "rect" : "circle",
         };
       }
-
       function launchConfetti() {
         for (let i = 0; i < 150; i++)
           setTimeout(() => particles.push(createParticle()), i * 12);
         if (!animating) animateConfetti();
       }
-
       function animateConfetti() {
         animating = true;
         ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -1425,74 +1416,76 @@
         }
       }
 
-      function updateCountdown() {
-        const targetDate = new Date("2026-06-26T00:00:00");
+      // Countdown
+      const BIRTH_MONTH = 6;
+      const BIRTH_DAY = 26;
+
+      function getNextBirthday() {
         const now = new Date();
-
-        const diff = targetDate - now;
-
-        if (diff <= 0) {
-          document.getElementById("cd-h").textContent = "00";
-          document.getElementById("cd-m").textContent = "00";
-          document.getElementById("cd-s").textContent = "00";
-          return;
-        }
-
-        const h = Math.floor(diff / (1000 * 60 * 60));
-        const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-        const s = Math.floor((diff % (1000 * 60)) / 1000);
-
-        document.getElementById("cd-h").textContent = String(h).padStart(
-          2,
-          "0",
+        const todayStart = new Date(
+          now.getFullYear(),
+          now.getMonth(),
+          now.getDate(),
         );
-        document.getElementById("cd-m").textContent = String(m).padStart(
-          2,
-          "0",
+        let target = new Date(
+          now.getFullYear(),
+          BIRTH_MONTH - 1,
+          BIRTH_DAY,
+          0,
+          0,
+          0,
+          0,
         );
-        document.getElementById("cd-s").textContent = String(s).padStart(
-          2,
-          "0",
-        );
+        if (target < todayStart)
+          target = new Date(
+            now.getFullYear() + 1,
+            BIRTH_MONTH - 1,
+            BIRTH_DAY,
+            0,
+            0,
+            0,
+            0,
+          );
+        return target;
       }
 
+      function updateCountdown() {
+        const now = new Date();
+        const target = getNextBirthday();
+        const diff = target - now;
+
+        const dEl = document.getElementById("cd-d"),
+          hEl = document.getElementById("cd-h"),
+          mEl = document.getElementById("cd-m"),
+          sEl = document.getElementById("cd-s");
+        const titleEl = document.querySelector(".countdown-title");
+        const yearBadge = document.querySelector(".hero-meta .year");
+        if (yearBadge) yearBadge.textContent = target.getFullYear();
+
+        if (diff <= 0) {
+          [dEl, hEl, mEl, sEl].forEach((el) => (el.textContent = "00"));
+          if (titleEl) titleEl.textContent = "🎉 Selamat Ulang Tahun! 🎉";
+          return;
+        }
+        if (titleEl) titleEl.textContent = "Menuju Hari Spesialmu";
+
+        const totalSeconds = Math.floor(diff / 1000);
+        dEl.textContent = String(Math.floor(totalSeconds / 86400)).padStart(
+          2,
+          "0",
+        );
+        hEl.textContent = String(
+          Math.floor((totalSeconds % 86400) / 3600),
+        ).padStart(2, "0");
+        mEl.textContent = String(
+          Math.floor((totalSeconds % 3600) / 60),
+        ).padStart(2, "0");
+        sEl.textContent = String(totalSeconds % 60).padStart(2, "0");
+      }
       updateCountdown();
       setInterval(updateCountdown, 1000);
 
-      const wishData = [
-        {
-          name: "Kekasihmu",
-          text: "Darling, selamat ulang tahun yaa! Semoga selalu sehat, bahagia, dan selalu bersama aku selamanyaa. aku sayang kamuu! 💕",
-        },
-      ];
-
-      function renderWishes() {
-        document.getElementById("wishes-list").innerHTML = wishData
-          .map(
-            (w) => `
-          <div class="wish-card">
-            <div class="wish-name">🎈 ${w.name}</div>
-            <div class="wish-text">${w.text}</div>
-          </div>`,
-          )
-          .join("");
-      }
-      renderWishes();
-
-      function submitWish() {
-        const name = document.getElementById("wish-name").value.trim();
-        const text = document.getElementById("wish-text").value.trim();
-        if (!name || !text) {
-          alert("Isi nama dan ucapanmu dulu ya! 😊");
-          return;
-        }
-        wishData.unshift({ name, text });
-        renderWishes();
-        document.getElementById("wish-name").value = "";
-        document.getElementById("wish-text").value = "";
-        launchConfetti();
-      }
-
+      // UI Scroll Reveal
       const navbar = document.getElementById("navbar");
       const progressBar = document.getElementById("progress-bar");
       window.addEventListener("scroll", () => {
@@ -1501,7 +1494,6 @@
         progressBar.style.width =
           (docH > 0 ? (window.scrollY / docH) * 100 : 0) + "%";
       });
-
       const obs = new IntersectionObserver(
         (entries) => {
           entries.forEach((e) => {
@@ -1514,8 +1506,108 @@
         { threshold: 0.12 },
       );
       document.querySelectorAll(".reveal").forEach((r) => obs.observe(r));
-
       setTimeout(() => launchConfetti(), 3500);
+
+      // Helper Functions for Wishes
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+      function timeAgo(ts) {
+        if (!ts) return "";
+        const diff = Date.now() - ts;
+        const sec = Math.floor(diff / 1000);
+        if (sec < 60) return "baru saja";
+        const min = Math.floor(sec / 60);
+        if (min < 60) return min + " menit lalu";
+        const hr = Math.floor(min / 60);
+        if (hr < 24) return hr + " jam lalu";
+        const day = Math.floor(hr / 24);
+        if (day < 30) return day + " hari lalu";
+        return new Date(ts).toLocaleDateString("id-ID");
+      }
+    </script>
+
+    <!-- 2. Script Firebase (Menggunakan Versi Compat agar bisa dibuka langsung via file:///) -->
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+    <script>
+      // 🔴 INI ADALAH KONFIGURASI FIREBASE MILIK ANDA 🔴
+      const firebaseConfig = {
+        apiKey: "AIzaSyAxQ1kBpCLGQOkduLGUmGW6at-b4vBakek",
+        authDomain: "birthflix-guestbook.firebaseapp.com",
+        projectId: "birthflix-guestbook",
+        storageBucket: "birthflix-guestbook.firebasestorage.app",
+        messagingSenderId: "729608090319",
+        appId: "1:729608090319:web:dcf163d6bd87c5bc42fdba",
+      };
+
+      // Inisialisasi Firebase
+      firebase.initializeApp(firebaseConfig);
+      const db = firebase.firestore();
+      const wishesCollection = db.collection("wishes");
+
+      // Fungsi Kirim Ucapan
+      window.submitWish = async function () {
+        const name = document.getElementById("wish-name").value.trim();
+        const text = document.getElementById("wish-text").value.trim();
+        if (!name || !text) {
+          alert("Isi nama dan ucapanmu dulu ya! 😊");
+          return;
+        }
+        try {
+          await wishesCollection.add({
+            name: name,
+            text: text,
+            time: firebase.firestore.FieldValue.serverTimestamp(),
+          });
+          document.getElementById("wish-name").value = "";
+          document.getElementById("wish-text").value = "";
+          launchConfetti();
+        } catch (e) {
+          console.error("Gagal mengirim:", e);
+          alert("Gagal mengirim ucapan. Cek koneksi internetmu dan coba lagi.");
+        }
+      };
+
+      // Tampilkan Ucapan Secara Real-time
+      wishesCollection.orderBy("time", "desc").onSnapshot(
+        (snapshot) => {
+          const listEl = document.getElementById("wishes-list");
+
+          if (snapshot.empty) {
+            listEl.innerHTML =
+              '<p style="text-align:center;color:#999;">Belum ada ucapan. Jadilah yang pertama!</p>';
+            return;
+          }
+
+          listEl.innerHTML = snapshot.docs
+            .map((doc) => {
+              const w = doc.data();
+              const timeStr = w.time
+                ? timeAgo(w.time.toDate().getTime())
+                : "baru saja";
+              return `
+            <div class="wish-card">
+              <div class="wish-name">
+                🎈 ${escapeHtml(w.name)}
+                <span class="wish-time">${timeStr}</span>
+              </div>
+              <div class="wish-text">${escapeHtml(w.text)}</div>
+            </div>`;
+            })
+            .join("");
+        },
+        (error) => {
+          console.error("Gagal memuat snapshot:", error);
+          document.getElementById("wishes-list").innerHTML =
+            '<p style="text-align:center;color:red;">Gagal memuat ucapan. Periksa Console (F12) untuk detail.</p>';
+        },
+      );
     </script>
   </body>
 </html>
