@@ -4,6 +4,35 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Happy Birthday — BIRTHFLIX Edition</title>
+
+    <!-- ========================================== -->
+    <!-- 1. OPEN GRAPH META TAGS (UNTUK SHARING)    -->
+    <!-- ========================================== -->
+    <!-- GANTI URL DI BAWAH DENGAN URL VERCEL ANDA -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://seoyn-birthday.vercel.app/" />
+    <meta property="og:title" content="Happy Birthday — BIRTHFLIX Edition" />
+    <meta
+      property="og:description"
+      content="Hari ini bukan sekadar hari, ini episode terbaik dalam seri hidupmu. Penuh tawa, cinta, dan momen yang tak terlupakan. Selamat merayakan dirimu!"
+    />
+    <meta
+      property="og:image"
+      content="https://seoyn-birthday.vercel.app/images/hero.png"
+    />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Happy Birthday — BIRTHFLIX Edition" />
+    <meta
+      name="twitter:description"
+      content="Selamat ulang tahun! Rayakan harimu di BIRTHFLIX."
+    />
+    <meta
+      name="twitter:image"
+      content="https://seoyn-birthday.vercel.app/images/hero.png"
+    />
+
     <link
       href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;600;700;900&display=swap"
       rel="stylesheet"
@@ -316,7 +345,28 @@
         margin-bottom: 28px;
         max-width: 480px;
         font-weight: 400;
+        min-height: 70px;
       }
+
+      /* 4. EFEK KETIK (TYPEWRITER) */
+      .cursor {
+        display: inline-block;
+        width: 2px;
+        background-color: var(--white);
+        animation: blink 0.7s infinite;
+        vertical-align: bottom;
+        margin-left: 2px;
+      }
+      @keyframes blink {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0;
+        }
+      }
+
       .hero-btns {
         display: flex;
         gap: 12px;
@@ -779,6 +829,16 @@
         color: rgba(255, 255, 255, 0.3);
       }
 
+      /* 2. HONEYPOT ANTI-SPAM */
+      .hidden-hp {
+        position: absolute;
+        left: -9999px;
+        opacity: 0;
+        height: 0;
+        width: 0;
+        z-index: -1;
+      }
+
       .wish-submit {
         display: block;
         width: 100%;
@@ -815,6 +875,7 @@
         border-radius: 0 6px 6px 0;
         padding: 16px 18px;
         animation: slideIn 0.4s ease;
+        position: relative;
       }
 
       @keyframes slideIn {
@@ -848,6 +909,37 @@
         font-size: 13px;
         line-height: 1.5;
         word-break: break-word;
+        margin-bottom: 12px;
+      }
+
+      /* 3. TOMBOL LIKE */
+      .wish-actions {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+      }
+      .like-btn {
+        background: transparent;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: var(--light-grey);
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        transition: all 0.2s;
+      }
+      .like-btn:hover {
+        background: rgba(229, 9, 20, 0.1);
+        border-color: var(--red);
+        color: var(--white);
+      }
+      .like-btn.liked {
+        border-color: var(--red);
+        color: var(--red);
+        background: rgba(229, 9, 20, 0.1);
       }
 
       #confetti-canvas {
@@ -935,10 +1027,9 @@
           <span class="match">💯 Match</span>
           <span class="year">2026</span>
         </div>
+        <!-- TYPEWRITER EFFECT CONTAINER -->
         <p class="hero-desc">
-          Hari ini bukan sekadar hari, ini episode terbaik dalam seri hidupmu.
-          Penuh tawa, cinta, dan momen yang tak terlupakan. Selamat merayakan
-          dirimu!
+          <span id="typewriter-text"></span><span class="cursor"></span>
         </p>
         <div class="hero-btns">
           <button class="btn btn-play" onclick="launchConfetti()">
@@ -1149,6 +1240,17 @@
           id="wish-text"
           placeholder="Tulis ucapan ulang tahunmu di sini..."
         ></textarea>
+
+        <!-- 2. HONEYPOT ANTI-SPAM (Jangan diisi oleh manusia) -->
+        <input
+          type="text"
+          id="wish-website"
+          class="hidden-hp"
+          tabindex="-1"
+          autocomplete="off"
+          placeholder="Website (biarkan kosong)"
+        />
+
         <button class="wish-submit" onclick="submitWish()">KIRIM UCAPAN</button>
       </div>
       <div id="wishes-list">
@@ -1191,8 +1293,28 @@
     <!-- KUMPULAN SCRIPT UTAMA (BIRTHFLIX & FIREBASE)   -->
     <!-- ============================================== -->
 
-    <!-- 1. Script UI Bawaan (Musik, Modal, Confetti, Countdown) -->
     <script>
+      // ==========================================
+      // 4. EFEK KETIK (TYPEWRITER)
+      // ==========================================
+      const textToType =
+        "Hari ini bukan sekadar hari, ini episode terbaik dalam seri hidupmu. Penuh tawa, cinta, dan momen yang tak terlupakan. Selamat merayakan dirimu!";
+      let typeIndex = 0;
+
+      function typeWriter() {
+        if (typeIndex < textToType.length) {
+          document.getElementById("typewriter-text").innerHTML +=
+            textToType.charAt(typeIndex);
+          typeIndex++;
+          setTimeout(typeWriter, 40); // Kecepatan ketik (ms)
+        }
+      }
+      // Mulai ketik setelah animasi intro selesai (3.5 detik)
+      setTimeout(typeWriter, 3500);
+
+      // ==========================================
+      // UI BAWAAN LAINNYA (Musik, Modal, dll)
+      // ==========================================
       const audio = new Audio("music/laguku.mp3");
       audio.loop = true;
       audio.volume = 0.5;
@@ -1343,7 +1465,6 @@
         if (e.key === "Escape") closeModal();
       });
 
-      // Confetti
       const canvas = document.getElementById("confetti-canvas");
       const ctx = canvas.getContext("2d");
       let particles = [];
@@ -1416,7 +1537,6 @@
         }
       }
 
-      // Countdown
       const BIRTH_MONTH = 6;
       const BIRTH_DAY = 26;
 
@@ -1485,7 +1605,6 @@
       updateCountdown();
       setInterval(updateCountdown, 1000);
 
-      // UI Scroll Reveal
       const navbar = document.getElementById("navbar");
       const progressBar = document.getElementById("progress-bar");
       window.addEventListener("scroll", () => {
@@ -1508,7 +1627,6 @@
       document.querySelectorAll(".reveal").forEach((r) => obs.observe(r));
       setTimeout(() => launchConfetti(), 3500);
 
-      // Helper Functions for Wishes
       function escapeHtml(str) {
         return String(str)
           .replace(/&/g, "&amp;")
@@ -1532,11 +1650,10 @@
       }
     </script>
 
-    <!-- 2. Script Firebase (Menggunakan Versi Compat agar bisa dibuka langsung via file:///) -->
+    <!-- FIREBASE COMPAT SDK -->
     <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
     <script>
-      // 🔴 INI ADALAH KONFIGURASI FIREBASE MILIK ANDA 🔴
       const firebaseConfig = {
         apiKey: "AIzaSyAxQ1kBpCLGQOkduLGUmGW6at-b4vBakek",
         authDomain: "birthflix-guestbook.firebaseapp.com",
@@ -1546,25 +1663,51 @@
         appId: "1:729608090319:web:dcf163d6bd87c5bc42fdba",
       };
 
-      // Inisialisasi Firebase
       firebase.initializeApp(firebaseConfig);
       const db = firebase.firestore();
       const wishesCollection = db.collection("wishes");
 
-      // Fungsi Kirim Ucapan
+      // ==========================================
+      // 2. ANTI-SPAM & FUNGSI KIRIM UCAPAN
+      // ==========================================
       window.submitWish = async function () {
         const name = document.getElementById("wish-name").value.trim();
         const text = document.getElementById("wish-text").value.trim();
+        const honeypot = document.getElementById("wish-website").value.trim(); // Cek bot
+
+        if (honeypot !== "") {
+          // Jika kolom tersembunyi diisi, berarti bot. Pura-pura sukses tapi jangan simpan.
+          return;
+        }
+
         if (!name || !text) {
           alert("Isi nama dan ucapanmu dulu ya! 😊");
           return;
         }
+
+        // Rate Limiting: Maksimal 1x kirim per 30 detik per device
+        const lastSubmit = localStorage.getItem("lastWishSubmit");
+        if (lastSubmit) {
+          const diff = Date.now() - parseInt(lastSubmit);
+          if (diff < 30000) {
+            alert(
+              "Sabar ya, tunggu " +
+                Math.ceil((30000 - diff) / 1000) +
+                " detik lagi sebelum kirim ucapan baru.",
+            );
+            return;
+          }
+        }
+
         try {
           await wishesCollection.add({
             name: name,
             text: text,
+            likes: 0, // Inisialisasi jumlah like
             time: firebase.firestore.FieldValue.serverTimestamp(),
           });
+
+          localStorage.setItem("lastWishSubmit", Date.now().toString());
           document.getElementById("wish-name").value = "";
           document.getElementById("wish-text").value = "";
           launchConfetti();
@@ -1574,10 +1717,43 @@
         }
       };
 
-      // Tampilkan Ucapan Secara Real-time
+      // ==========================================
+      // 3. FUNGSI LIKE
+      // ==========================================
+      window.likeWish = async function (docId, btn) {
+        // Cek apakah user sudah pernah like ucapan ini di perangkat ini
+        const likedWishes = JSON.parse(
+          localStorage.getItem("likedWishes") || "[]",
+        );
+        if (likedWishes.includes(docId)) {
+          alert("Kamu sudah menyukai ucapan ini! ❤️");
+          return;
+        }
+
+        try {
+          // Update field 'likes' di Firebase (+1)
+          await wishesCollection.doc(docId).update({
+            likes: firebase.firestore.FieldValue.increment(1),
+          });
+
+          // Tandai di localStorage bahwa user sudah like
+          likedWishes.push(docId);
+          localStorage.setItem("likedWishes", JSON.stringify(likedWishes));
+
+          // Ubah warna tombol jadi merah (opsional, karena UI akan otomatis terupdate via onSnapshot)
+        } catch (e) {
+          console.error("Gagal like:", e);
+          alert("Gagal menyukai ucapan. Coba lagi.");
+        }
+      };
+
+      // TAMPILKAN UCAPAN SECARA REAL-TIME
       wishesCollection.orderBy("time", "desc").onSnapshot(
         (snapshot) => {
           const listEl = document.getElementById("wishes-list");
+          const likedWishes = JSON.parse(
+            localStorage.getItem("likedWishes") || "[]",
+          ); // Ambil data like dari localStorage
 
           if (snapshot.empty) {
             listEl.innerHTML =
@@ -1588,9 +1764,13 @@
           listEl.innerHTML = snapshot.docs
             .map((doc) => {
               const w = doc.data();
+              const docId = doc.id;
               const timeStr = w.time
                 ? timeAgo(w.time.toDate().getTime())
                 : "baru saja";
+              const likes = w.likes || 0; // Default 0 jika data lama belum punya field likes
+              const isLiked = likedWishes.includes(docId); // Cek apakah sudah di-like
+
               return `
             <div class="wish-card">
               <div class="wish-name">
@@ -1598,6 +1778,11 @@
                 <span class="wish-time">${timeStr}</span>
               </div>
               <div class="wish-text">${escapeHtml(w.text)}</div>
+              <div class="wish-actions">
+                <button class="like-btn ${isLiked ? "liked" : ""}" onclick="likeWish('${docId}', this)">
+                  ${isLiked ? "❤️" : "🤍"} <span class="like-count">${likes}</span>
+                </button>
+              </div>
             </div>`;
             })
             .join("");
