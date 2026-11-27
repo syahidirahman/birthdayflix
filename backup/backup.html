@@ -1,0 +1,1789 @@
+<!-- <!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Birthday — BIRTHFLIX Edition</title>
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://seoyn-birthday.vercel.app/" />
+    <meta property="og:title" content="Happy Birthday — BIRTHFLIX Edition" />
+    <meta
+      property="og:description"
+      content="Hari ini bukan sekadar hari, ini episode terbaik dalam seri hidupmu. Penuh tawa, cinta, dan momen yang tak terlupakan. Selamat merayakan dirimu!"
+    />
+    <meta
+      property="og:image"
+      content="https://seoyn-birthday.vercel.app/images/hero.png"
+    />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Happy Birthday — BIRTHFLIX Edition" />
+    <meta
+      name="twitter:description"
+      content="Selamat ulang tahun! Rayakan harimu di BIRTHFLIX."
+    />
+    <meta
+      name="twitter:image"
+      content="https://seoyn-birthday.vercel.app/images/hero.png"
+    />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;600;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --red: #e50914;
+        --red-dark: #b20710;
+        --black: #000000;
+        --dark: #141414;
+        --card-bg: #1a1a1a;
+        --mid: #221f1f;
+        --grey: #999999;
+        --light-grey: #c8c8c8;
+        --white: #ffffff;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background: var(--dark);
+        color: var(--white);
+        font-family: "Montserrat", sans-serif;
+        overflow-x: hidden;
+      }
+
+      #intro {
+        position: fixed;
+        inset: 0;
+        background: var(--black);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        z-index: 9999;
+        animation: introFade 0.6s ease 3.2s forwards;
+      }
+
+      @keyframes introFade {
+        to {
+          opacity: 0;
+          pointer-events: none;
+        }
+      }
+
+      .birthflix-b {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: clamp(100px, 25vw, 220px);
+        color: var(--red);
+        letter-spacing: -4px;
+        animation: nPulse 3s ease forwards;
+        text-shadow: 0 0 60px rgba(229, 9, 20, 0.8);
+        line-height: 1;
+      }
+
+      .intro-tagline {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: clamp(14px, 3vw, 22px);
+        letter-spacing: 8px;
+        color: rgba(255, 255, 255, 0.5);
+        margin-top: 10px;
+        animation: nPulse 3s ease forwards;
+      }
+
+      @keyframes nPulse {
+        0% {
+          transform: scale(0.5);
+          opacity: 0;
+        }
+        30% {
+          transform: scale(1.1);
+          opacity: 1;
+        }
+        60% {
+          transform: scale(1);
+          opacity: 1;
+        }
+        85% {
+          transform: scale(1);
+          opacity: 1;
+        }
+        100% {
+          transform: scale(1.5);
+          opacity: 0;
+        }
+      }
+
+      #music-bar {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        z-index: 200;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: rgba(20, 20, 20, 0.92);
+        border: 1px solid rgba(229, 9, 20, 0.3);
+        border-radius: 40px;
+        padding: 8px 18px 8px 12px;
+        backdrop-filter: blur(12px);
+        box-shadow: 0 4px 30px rgba(229, 9, 20, 0.2);
+        transition: opacity 0.3s;
+      }
+
+      #music-toggle {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: var(--red);
+        border: none;
+        color: white;
+        font-size: 14px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition:
+          background 0.2s,
+          transform 0.15s;
+        flex-shrink: 0;
+      }
+      #music-toggle:hover {
+        background: var(--red-dark);
+        transform: scale(1.08);
+      }
+
+      .music-info {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.3;
+      }
+      .music-title {
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--white);
+        letter-spacing: 0.5px;
+      }
+      .music-sub {
+        font-size: 10px;
+        color: var(--grey);
+      }
+
+      .music-wave {
+        display: flex;
+        align-items: flex-end;
+        gap: 2px;
+        height: 18px;
+        margin-left: 4px;
+      }
+      .music-wave span {
+        display: block;
+        width: 3px;
+        background: var(--red);
+        border-radius: 2px;
+        animation: wave 0.8s ease-in-out infinite;
+      }
+      .music-wave span:nth-child(1) {
+        height: 6px;
+        animation-delay: 0s;
+      }
+      .music-wave span:nth-child(2) {
+        height: 14px;
+        animation-delay: 0.15s;
+      }
+      .music-wave span:nth-child(3) {
+        height: 10px;
+        animation-delay: 0.3s;
+      }
+      .music-wave span:nth-child(4) {
+        height: 16px;
+        animation-delay: 0.45s;
+      }
+      .music-wave span:nth-child(5) {
+        height: 8px;
+        animation-delay: 0.6s;
+      }
+
+      @keyframes wave {
+        0%,
+        100% {
+          transform: scaleY(1);
+        }
+        50% {
+          transform: scaleY(0.3);
+        }
+      }
+      .music-wave.paused span {
+        animation-play-state: paused;
+      }
+
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        padding: 16px 4%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: linear-gradient(
+          to bottom,
+          rgba(0, 0, 0, 0.85) 0%,
+          transparent 100%
+        );
+        z-index: 100;
+        transition: background 0.3s;
+      }
+      nav.scrolled {
+        background: rgba(20, 20, 20, 0.97);
+      }
+
+      .nav-logo {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 32px;
+        color: var(--red);
+        letter-spacing: 1px;
+        text-decoration: none;
+      }
+      .nav-links {
+        display: flex;
+        gap: 24px;
+      }
+      .nav-links a {
+        color: var(--light-grey);
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        transition: color 0.2s;
+      }
+      .nav-links a:hover {
+        color: var(--white);
+      }
+
+      #hero {
+        min-height: 100vh;
+        position: relative;
+        display: flex;
+        align-items: flex-end;
+        padding: 0 4% 80px;
+        background:
+          linear-gradient(to right, rgba(0, 0, 0, 0.85) 35%, transparent 100%),
+          linear-gradient(to top, rgba(20, 20, 20, 1) 0%, transparent 30%),
+          url("images/hero.png") center/cover no-repeat;
+      }
+
+      .hero-content {
+        max-width: 640px;
+      }
+      .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--red);
+        color: var(--white);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        padding: 5px 12px;
+        border-radius: 3px;
+        margin-bottom: 16px;
+      }
+      .hero-title {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: clamp(48px, 8vw, 92px);
+        line-height: 0.95;
+        letter-spacing: 2px;
+        margin-bottom: 20px;
+      }
+      .hero-title span {
+        color: var(--red);
+      }
+
+      .hero-meta {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 18px;
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .hero-meta .match {
+        color: #46d369;
+      }
+      .hero-meta .year {
+        border: 1px solid var(--grey);
+        padding: 1px 6px;
+        border-radius: 2px;
+        font-size: 12px;
+      }
+      .hero-meta .dur {
+        color: var(--light-grey);
+      }
+
+      .hero-desc {
+        color: var(--light-grey);
+        font-size: 15px;
+        line-height: 1.6;
+        margin-bottom: 28px;
+        max-width: 480px;
+        font-weight: 400;
+        min-height: 70px;
+      }
+
+      /* 4. EFEK KETIK (TYPEWRITER) */
+      .cursor {
+        display: inline-block;
+        width: 2px;
+        background-color: var(--white);
+        animation: blink 0.7s infinite;
+        vertical-align: bottom;
+        margin-left: 2px;
+      }
+      @keyframes blink {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0;
+        }
+      }
+
+      .hero-btns {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 28px;
+        border-radius: 4px;
+        font-family: "Montserrat", sans-serif;
+        font-size: 15px;
+        font-weight: 700;
+        cursor: pointer;
+        border: none;
+        transition: all 0.2s;
+        text-decoration: none;
+      }
+      .btn-play {
+        background: var(--white);
+        color: var(--black);
+      }
+      .btn-play:hover {
+        background: rgba(255, 255, 255, 0.8);
+      }
+      .btn-info {
+        background: rgba(109, 109, 110, 0.7);
+        color: var(--white);
+      }
+      .btn-info:hover {
+        background: rgba(109, 109, 110, 0.5);
+      }
+
+      .section {
+        padding: 0 4% 48px;
+      }
+      .section-label {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 22px;
+        letter-spacing: 2px;
+        color: var(--white);
+        margin-bottom: 14px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .section-label::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: linear-gradient(
+          to right,
+          rgba(255, 255, 255, 0.1),
+          transparent
+        );
+      }
+
+      .card-row {
+        display: grid;
+        gap: 10px;
+      }
+      .card-row.cols-5 {
+        grid-template-columns: repeat(5, 1fr);
+      }
+      .card-row.cols-4 {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .card-row.cols-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      @media (max-width: 1100px) {
+        .card-row.cols-5 {
+          grid-template-columns: repeat(4, 1fr);
+        }
+      }
+      @media (max-width: 860px) {
+        .card-row.cols-5,
+        .card-row.cols-4 {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        nav .nav-links {
+          display: none;
+        }
+      }
+      @media (max-width: 580px) {
+        .card-row.cols-5,
+        .card-row.cols-4,
+        .card-row.cols-3 {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        #music-bar {
+          bottom: 12px;
+          right: 12px;
+          padding: 7px 14px 7px 10px;
+        }
+      }
+
+      .card {
+        position: relative;
+        border-radius: 6px;
+        overflow: hidden;
+        aspect-ratio: 16/9;
+        cursor: pointer;
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+        background: var(--card-bg);
+      }
+      .card:hover {
+        transform: scale(1.06);
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.7);
+        z-index: 10;
+      }
+      .card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: opacity 0.3s;
+      }
+
+      .card-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to top,
+          rgba(0, 0, 0, 0.9) 0%,
+          transparent 60%
+        );
+        opacity: 0;
+        transition: opacity 0.3s;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: 14px;
+      }
+      .card:hover .card-overlay {
+        opacity: 1;
+      }
+      .card-title {
+        font-weight: 700;
+        font-size: 13px;
+        margin-bottom: 6px;
+        line-height: 1.3;
+      }
+      .card-actions {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 6px;
+      }
+
+      .card-btn {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        border: 2px solid rgba(255, 255, 255, 0.7);
+        background: transparent;
+        color: var(--white);
+        font-size: 13px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition:
+          background 0.2s,
+          border-color 0.2s;
+      }
+      .card-btn.play {
+        background: var(--white);
+        border-color: var(--white);
+        color: var(--black);
+      }
+      .card-btn:hover {
+        background: rgba(255, 255, 255, 0.2);
+      }
+      .card-btn.play:hover {
+        background: rgba(255, 255, 255, 0.8);
+      }
+
+      .card-match {
+        font-size: 11px;
+        color: #46d369;
+        font-weight: 700;
+      }
+      .card-genre {
+        font-size: 10px;
+        color: var(--grey);
+      }
+
+      .spotlight-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+      @media (max-width: 680px) {
+        .spotlight-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .spotlight-card {
+        position: relative;
+        border-radius: 8px;
+        overflow: hidden;
+        cursor: pointer;
+        transition:
+          transform 0.3s,
+          box-shadow 0.3s;
+      }
+      .spotlight-card:hover {
+        transform: scale(1.02);
+        box-shadow: 0 16px 48px rgba(0, 0, 0, 0.7);
+      }
+      .spotlight-card img {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+        display: block;
+      }
+
+      .spotlight-info {
+        background: var(--card-bg);
+        padding: 16px;
+      }
+      .spotlight-title {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 22px;
+        letter-spacing: 1px;
+        margin-bottom: 8px;
+      }
+      .spotlight-desc {
+        font-size: 12px;
+        color: var(--light-grey);
+        line-height: 1.5;
+        margin-bottom: 12px;
+      }
+      .spotlight-tags {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+      .tag {
+        background: rgba(229, 9, 20, 0.15);
+        border: 1px solid rgba(229, 9, 20, 0.4);
+        color: var(--red);
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        padding: 3px 9px;
+        border-radius: 20px;
+        text-transform: uppercase;
+      }
+
+      #modal {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.75);
+        z-index: 500;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s;
+      }
+      #modal.open {
+        opacity: 1;
+        pointer-events: all;
+      }
+
+      .modal-box {
+        background: #181818;
+        border-radius: 10px;
+        width: 100%;
+        max-width: 700px;
+        max-height: 90vh;
+        overflow-y: auto;
+        transform: scale(0.9);
+        transition: transform 0.3s;
+        position: relative;
+      }
+      #modal.open .modal-box {
+        transform: scale(1);
+      }
+
+      .modal-img {
+        width: 100%;
+        height: 320px;
+        object-fit: cover;
+        display: block;
+      }
+      .modal-body {
+        padding: 24px 28px 32px;
+      }
+
+      .modal-close {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        background: rgba(30, 30, 30, 0.9);
+        border: none;
+        color: var(--white);
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        font-size: 18px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background 0.2s;
+        z-index: 10;
+      }
+      .modal-close:hover {
+        background: rgba(80, 80, 80, 0.9);
+      }
+
+      .modal-title {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 36px;
+        letter-spacing: 2px;
+        margin-bottom: 10px;
+      }
+      .modal-meta {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+        margin-bottom: 16px;
+        font-size: 13px;
+      }
+      .modal-match {
+        color: #46d369;
+        font-weight: 700;
+      }
+      .modal-text {
+        font-size: 14px;
+        line-height: 1.7;
+        color: var(--light-grey);
+        font-weight: 400;
+      }
+
+      #countdown-section {
+        padding: 60px 4%;
+        text-align: center;
+        background: linear-gradient(
+          135deg,
+          #0d0d0d 0%,
+          #1a0000 50%,
+          #0d0d0d 100%
+        );
+        position: relative;
+        overflow: hidden;
+      }
+      #countdown-section::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          ellipse at center,
+          rgba(229, 9, 20, 0.12) 0%,
+          transparent 70%
+        );
+      }
+
+      .countdown-label {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 14px;
+        letter-spacing: 6px;
+        color: var(--red);
+        text-transform: uppercase;
+        margin-bottom: 12px;
+      }
+      .countdown-title {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: clamp(32px, 6vw, 56px);
+        letter-spacing: 2px;
+        margin-bottom: 40px;
+      }
+      .countdown-grid {
+        display: flex;
+        justify-content: center;
+        gap: clamp(16px, 3vw, 40px);
+        flex-wrap: wrap;
+      }
+      .countdown-item {
+        text-align: center;
+        min-width: 80px;
+      }
+      .countdown-num {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: clamp(48px, 10vw, 90px);
+        color: var(--red);
+        line-height: 1;
+        display: block;
+        text-shadow: 0 0 30px rgba(229, 9, 20, 0.5);
+      }
+      .countdown-unit {
+        font-size: 11px;
+        letter-spacing: 3px;
+        color: var(--grey);
+        text-transform: uppercase;
+        margin-top: 6px;
+      }
+      .countdown-sep {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 60px;
+        color: var(--red);
+        align-self: flex-start;
+        margin-top: 10px;
+        opacity: 0.4;
+      }
+
+      #wish-section {
+        padding: 60px 4%;
+        max-width: 700px;
+        margin: 0 auto;
+      }
+      .wish-title {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 40px;
+        letter-spacing: 2px;
+        text-align: center;
+        margin-bottom: 8px;
+      }
+      .wish-sub {
+        text-align: center;
+        color: var(--grey);
+        font-size: 13px;
+        margin-bottom: 32px;
+      }
+
+      .wish-form input,
+      .wish-form textarea {
+        width: 100%;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 4px;
+        color: var(--white);
+        font-family: "Montserrat", sans-serif;
+        font-size: 14px;
+        padding: 14px 16px;
+        margin-bottom: 14px;
+        outline: none;
+        transition: border-color 0.2s;
+      }
+      .wish-form input:focus,
+      .wish-form textarea:focus {
+        border-color: var(--red);
+      }
+      .wish-form textarea {
+        resize: vertical;
+        min-height: 110px;
+      }
+      .wish-form input::placeholder,
+      .wish-form textarea::placeholder {
+        color: rgba(255, 255, 255, 0.3);
+      }
+
+      /* 2. HONEYPOT ANTI-SPAM */
+      .hidden-hp {
+        position: absolute;
+        left: -9999px;
+        opacity: 0;
+        height: 0;
+        width: 0;
+        z-index: -1;
+      }
+
+      .wish-submit {
+        display: block;
+        width: 100%;
+        background: var(--red);
+        color: var(--white);
+        border: none;
+        border-radius: 4px;
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 20px;
+        letter-spacing: 2px;
+        padding: 14px;
+        cursor: pointer;
+        transition:
+          background 0.2s,
+          transform 0.15s;
+      }
+      .wish-submit:hover {
+        background: var(--red-dark);
+        transform: translateY(-1px);
+      }
+      .wish-submit:active {
+        transform: translateY(0);
+      }
+
+      #wishes-list {
+        margin-top: 40px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .wish-card {
+        background: var(--card-bg);
+        border-left: 3px solid var(--red);
+        border-radius: 0 6px 6px 0;
+        padding: 16px 18px;
+        animation: slideIn 0.4s ease;
+        position: relative;
+      }
+
+      @keyframes slideIn {
+        from {
+          opacity: 0;
+          transform: translateX(-20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      .wish-name {
+        font-weight: 700;
+        font-size: 14px;
+        margin-bottom: 6px;
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .wish-time {
+        font-size: 10px;
+        color: var(--grey);
+        font-weight: 400;
+        letter-spacing: 0.3px;
+      }
+      .wish-text {
+        color: var(--light-grey);
+        font-size: 13px;
+        line-height: 1.5;
+        word-break: break-word;
+        margin-bottom: 12px;
+      }
+
+      /* 3. TOMBOL LIKE */
+      .wish-actions {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+      }
+      .like-btn {
+        background: transparent;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: var(--light-grey);
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        transition: all 0.2s;
+      }
+      .like-btn:hover {
+        background: rgba(229, 9, 20, 0.1);
+        border-color: var(--red);
+        color: var(--white);
+      }
+      .like-btn.liked {
+        border-color: var(--red);
+        color: var(--red);
+        background: rgba(229, 9, 20, 0.1);
+      }
+
+      #confetti-canvas {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 1000;
+      }
+      footer {
+        text-align: center;
+        padding: 40px 4%;
+        border-top: 1px solid rgba(255, 255, 255, 0.06);
+        color: var(--grey);
+        font-size: 12px;
+        letter-spacing: 1px;
+      }
+      footer span {
+        color: var(--red);
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition:
+          opacity 0.6s ease,
+          transform 0.6s ease;
+      }
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      #progress-bar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 3px;
+        background: var(--red);
+        z-index: 9999;
+        transition: width 0.1s;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="intro">
+      <div class="birthflix-b">B</div>
+      <div class="intro-tagline">BIRTHFLIX</div>
+    </div>
+
+    <div id="progress-bar"></div>
+    <canvas id="confetti-canvas"></canvas>
+
+    <div id="music-bar">
+      <button
+        id="music-toggle"
+        onclick="toggleMusic()"
+        title="Play/Pause musik"
+      >
+        ▶
+      </button>
+      <div class="music-info">
+        <div class="music-title">🎂 Happy Birthday</div>
+        <div class="music-sub">Birthday Originals</div>
+      </div>
+      <div class="music-wave paused" id="music-wave">
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+    </div>
+
+    <nav id="navbar">
+      <a href="#" class="nav-logo">BIRTHFLIX</a>
+      <div class="nav-links">
+        <a href="#hero">Home</a>
+        <a href="#memories">Kenangan</a>
+        <a href="#countdown-section">Hitung Mundur</a>
+        <a href="#wish-section">Ucapan</a>
+      </div>
+    </nav>
+
+    <section id="hero">
+      <div class="hero-content">
+        <div class="hero-badge">🎂 SEKARANG DIPUTAR</div>
+        <h1 class="hero-title">SELAMAT<br /><span>ULANG TAHUN!</span></h1>
+        <div class="hero-meta">
+          <span class="match">💯 Match</span>
+          <span class="year">2026</span>
+        </div>
+        <!-- TYPEWRITER EFFECT CONTAINER -->
+        <p class="hero-desc">
+          <span id="typewriter-text"></span><span class="cursor"></span>
+        </p>
+        <div class="hero-btns">
+          <button class="btn btn-play" onclick="launchConfetti()">
+            ▶ Rayakan Sekarang
+          </button>
+          <button class="btn btn-info" onclick="openModal('hero')">
+            ⓘ Selengkapnya
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="memories">
+      <div class="section-label">✨ Momen Spesial</div>
+      <div class="card-row cols-5">
+        <div class="card" onclick="openModal('m1')">
+          <img src="images/coba.png" alt="Persahabatan" />
+          <div class="card-overlay">
+            <div class="card-title">Season Persahabatan</div>
+            <div class="card-actions">
+              <button class="card-btn play">▶</button>
+              <button class="card-btn">+</button>
+              <button class="card-btn">👍</button>
+            </div>
+            <div class="card-match">98% Cocok</div>
+            <div class="card-genre">Drama • Komedi</div>
+          </div>
+        </div>
+        <div class="card" onclick="openModal('m2')">
+          <img src="images/birthday.png" alt="Pesta" />
+          <div class="card-overlay">
+            <div class="card-title">The Birthday</div>
+            <div class="card-actions">
+              <button class="card-btn play">▶</button>
+              <button class="card-btn">+</button>
+              <button class="card-btn">👍</button>
+            </div>
+            <div class="card-match">100% Cocok</div>
+            <div class="card-genre">Perayaan • Kegembiraan</div>
+          </div>
+        </div>
+        <div class="card" onclick="openModal('m3')">
+          <img src="images/lilin.png" alt="Kue" />
+          <div class="card-overlay">
+            <div class="card-title">Kue & Lilin Ajaib</div>
+            <div class="card-actions">
+              <button class="card-btn play">▶</button>
+              <button class="card-btn">+</button>
+              <button class="card-btn">👍</button>
+            </div>
+            <div class="card-match">99% Cocok</div>
+            <div class="card-genre">Manis • Nostalgia</div>
+          </div>
+        </div>
+        <div class="card" onclick="openModal('m4')">
+          <img src="images/petualangan.png" alt="Petualangan" />
+          <div class="card-overlay">
+            <div class="card-title">Petualangan Hidup</div>
+            <div class="card-actions">
+              <button class="card-btn play">▶</button>
+              <button class="card-btn">+</button>
+              <button class="card-btn">👍</button>
+            </div>
+            <div class="card-match">97% Cocok</div>
+            <div class="card-genre">Aksi • Inspirasi</div>
+          </div>
+        </div>
+        <div class="card" onclick="openModal('m5')">
+          <img src="images/kocak.png" alt="Impian" />
+          <div class="card-overlay">
+            <div class="card-title">Momen Kocak</div>
+            <div class="card-actions">
+              <button class="card-btn play">▶</button>
+              <button class="card-btn">+</button>
+              <button class="card-btn">👍</button>
+            </div>
+            <div class="card-match">96% Cocok</div>
+            <div class="card-genre">Fantasi • Lucu</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal">
+      <div class="section-label">🎬 Sorotan Istimewa</div>
+      <div class="spotlight-grid">
+        <div class="spotlight-card" onclick="openModal('s1')">
+          <img src="images/cintakasih.png" alt="Kesayangan" />
+          <div class="spotlight-info">
+            <div class="spotlight-title">Cinta Kasih</div>
+            <p class="spotlight-desc">
+              Episode paling hangat yang pernah ada. aku yang selalu ada
+              untukmu, di setiap scene kehidupan.
+            </p>
+            <div class="spotlight-tags">
+              <span class="tag">Cinta</span><span class="tag">Hangat</span>
+            </div>
+          </div>
+        </div>
+        <div class="spotlight-card" onclick="openModal('s2')">
+          <img src="images/kehangatan.png" alt="Musik" />
+          <div class="spotlight-info">
+            <div class="spotlight-title">Kenyamanan dan kehangatan</div>
+            <p class="spotlight-desc">
+              Kenyamanan dan kehangatan yang selalu ada di sampingmu.
+            </p>
+            <div class="spotlight-tags">
+              <span class="tag">Kenyamanan</span
+              ><span class="tag">Kehangatan</span
+              ><span class="tag">Romantis</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal">
+      <div class="section-label">🌟 Karena Kamu Luar Biasa</div>
+      <div class="card-row cols-4">
+        <div class="card" onclick="openModal('q1')">
+          <img src="images/wahana.png" alt="Sukses" />
+          <div class="card-overlay">
+            <div class="card-title">Wahana</div>
+            <div class="card-actions">
+              <button class="card-btn play">▶</button
+              ><button class="card-btn">+</button>
+            </div>
+            <div class="card-match">95% Cocok</div>
+            <div class="card-genre">Keseruan • Adrenalin</div>
+          </div>
+        </div>
+        <div class="card" onclick="openModal('q2')">
+          <img src="images/goguma.png" alt="Bahagia" />
+          <div class="card-overlay">
+            <div class="card-title">Kebahagiaan Sejati</div>
+            <div class="card-actions">
+              <button class="card-btn play">▶</button
+              ><button class="card-btn">+</button>
+            </div>
+            <div class="card-match">100% Cocok</div>
+            <div class="card-genre">Kebahagiaan • Ceria</div>
+          </div>
+        </div>
+        <div class="card" onclick="openModal('q3')">
+          <img src="images/haribaru.png" alt="Alam" />
+          <div class="card-overlay">
+            <div class="card-title">Hari Baru Yang Indah</div>
+            <div class="card-actions">
+              <button class="card-btn play">▶</button
+              ><button class="card-btn">+</button>
+            </div>
+            <div class="card-match">98% Cocok</div>
+            <div class="card-genre">Alam • Kedamaian</div>
+          </div>
+        </div>
+        <div class="card" onclick="openModal('q4')">
+          <img src="images/hadiah.png" alt="Hadiah" />
+          <div class="card-overlay">
+            <div class="card-title">Hadiah Tak Terduga</div>
+            <div class="card-actions">
+              <button class="card-btn play">▶</button
+              ><button class="card-btn">+</button>
+            </div>
+            <div class="card-match">99% Cocok</div>
+            <div class="card-genre">Kejutan • Kegembiraan</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="countdown-section" class="reveal">
+      <div class="countdown-label">⏱ Rayakan Setiap Detik</div>
+      <h2 class="countdown-title">Menuju Hari Spesialmu</h2>
+      <div class="countdown-grid">
+        <div class="countdown-item">
+          <span class="countdown-num" id="cd-d">00</span>
+          <div class="countdown-unit">Hari</div>
+        </div>
+        <div class="countdown-sep">:</div>
+        <div class="countdown-item">
+          <span class="countdown-num" id="cd-h">00</span>
+          <div class="countdown-unit">Jam</div>
+        </div>
+        <div class="countdown-sep">:</div>
+        <div class="countdown-item">
+          <span class="countdown-num" id="cd-m">00</span>
+          <div class="countdown-unit">Menit</div>
+        </div>
+        <div class="countdown-sep">:</div>
+        <div class="countdown-item">
+          <span class="countdown-num" id="cd-s">00</span>
+          <div class="countdown-unit">Detik</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="wish-section" class="reveal">
+      <h2 class="wish-title">Tinggalkan Ucapan 🎉</h2>
+      <p class="wish-sub">Sampaikan doa & harapan terbaikmu</p>
+      <div class="wish-form">
+        <input
+          type="text"
+          id="wish-name"
+          placeholder="Namamu..."
+          maxlength="50"
+        />
+        <textarea
+          id="wish-text"
+          placeholder="Tulis ucapan ulang tahunmu di sini..."
+        ></textarea>
+
+        <!-- 2. HONEYPOT ANTI-SPAM (Jangan diisi oleh manusia) -->
+        <input
+          type="text"
+          id="wish-website"
+          class="hidden-hp"
+          tabindex="-1"
+          autocomplete="off"
+          placeholder="Website (biarkan kosong)"
+        />
+
+        <button class="wish-submit" onclick="submitWish()">KIRIM UCAPAN</button>
+      </div>
+      <div id="wishes-list">
+        <p style="text-align: center; color: #999">Memuat ucapan...</p>
+      </div>
+    </section>
+
+    <footer>
+      <p>Dibuat dengan <span>Cinta</span> — BIRTHFLIX Original · © 2026</p>
+      <p style="margin-top: 6px; opacity: 0.5">
+        Semua kenangan berhak cipta oleh waktu yang indah bersama.
+      </p>
+    </footer>
+
+    <div id="modal" onclick="closeModalOutside(event)">
+      <div class="modal-box">
+        <button class="modal-close" onclick="closeModal()">✕</button>
+        <img id="modal-img" class="modal-img" src="" alt="" />
+        <div class="modal-body">
+          <h2 class="modal-title" id="modal-title"></h2>
+          <div class="modal-meta">
+            <span class="modal-match" id="modal-match"></span>
+            <span
+              id="modal-year"
+              style="
+                border: 1px solid #999;
+                padding: 1px 6px;
+                border-radius: 2px;
+                font-size: 12px;
+              "
+            ></span>
+            <span id="modal-dur" style="color: #c8c8c8; font-size: 13px"></span>
+          </div>
+          <p class="modal-text" id="modal-text"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================== -->
+    <!-- KUMPULAN SCRIPT UTAMA (BIRTHFLIX & FIREBASE)   -->
+    <!-- ============================================== -->
+
+    <script>
+      // ==========================================
+      // 4. EFEK KETIK (TYPEWRITER)
+      // ==========================================
+      const textToType =
+        "Hari ini bukan sekadar hari, ini episode terbaik dalam seri hidupmu. Penuh tawa, cinta, dan momen yang tak terlupakan. Selamat merayakan dirimu!";
+      let typeIndex = 0;
+
+      function typeWriter() {
+        if (typeIndex < textToType.length) {
+          document.getElementById("typewriter-text").innerHTML +=
+            textToType.charAt(typeIndex);
+          typeIndex++;
+          setTimeout(typeWriter, 30);
+        }
+      }
+      setTimeout(typeWriter, 3500);
+
+      const audio = new Audio("music/laguku.mp3");
+      audio.loop = true;
+      audio.volume = 0.5;
+      let isPlaying = false;
+
+      function startMusic() {
+        audio.play().catch((err) => console.log("Autoplay diblokir:", err));
+        isPlaying = true;
+        document.getElementById("music-toggle").textContent = "⏸";
+        document.getElementById("music-wave").classList.remove("paused");
+      }
+      function stopMusic() {
+        audio.pause();
+        isPlaying = false;
+        document.getElementById("music-toggle").textContent = "▶";
+        document.getElementById("music-wave").classList.add("paused");
+      }
+      function toggleMusic() {
+        isPlaying ? stopMusic() : startMusic();
+      }
+      document.addEventListener(
+        "click",
+        () => {
+          if (!isPlaying) startMusic();
+        },
+        { once: true },
+      );
+
+      const modals = {
+        hero: {
+          img: "images/hero.png",
+          title: "SELAMAT ULANG TAHUN!",
+          match: "💯 100% Match",
+          year: "2025",
+          dur: "Episode Spesial",
+          text: "Ini adalah hari di mana semesta berhenti sejenak untuk merayakan kehadiranmu. Kamu bukan sekadar karakter dalam cerita ini, kamu adalah bintang utamanya. Semoga setiap babak barumu dipenuhi tawa, cinta, dan petualangan yang luar biasa. Selamat ulang tahun! 🎂🎉",
+        },
+        m1: {
+          img: "images/coba.png",
+          title: "Season Persahabatan",
+          match: "98% Cocok",
+          year: "Drama",
+          dur: "Season Tanpa Akhir",
+          text: "Ini adalah season saat kita masih menjadi sahabat walaupun begitu aku tetap selalu hadir di saat suka maupun dukamu.",
+        },
+        m2: {
+          img: "images/birthday.png",
+          title: "The Birthday",
+          match: "100% Cocok",
+          year: "Perayaan",
+          dur: "Seharian Penuh",
+          text: "Hari ini adalah harimu! Satu hari dalam setahun di mana seluruh dunia boleh kamu klaim sebagai milikmu dan nikmati setiap momennya.",
+        },
+        m3: {
+          img: "images/lilin.png",
+          title: "Kue & Lilin Ajaib",
+          match: "99% Cocok",
+          year: "Tradisi",
+          dur: "Momen Ajaib",
+          text: "Ketika lilin menyala di atas kue dan semua orang menyanyikan lagu untukmu, tutup matamu, buat permohonan tulus dari hatimu, lalu tiup semua lilinnya. Katanya, kalau semua padam sekaligus, doamu akan terkabul.",
+        },
+        m4: {
+          img: "images/petualangan.png",
+          title: "Petualangan Hidup",
+          match: "97% Cocok",
+          year: "Aksi",
+          dur: "Masih Berlangsung",
+          text: "Hidupmu adalah petualangan epik yang belum selesai. Setiap tahun adalah bab baru dengan tantangan, pelajaran, dan kemenangan yang menanti. Di tahun ini, beranikan diri untuk bermimpi lebih besar dan melangkah lebih jauh!",
+        },
+        m5: {
+          img: "images/kocak.png",
+          title: "Kocak",
+          match: "96% Cocok",
+          year: "Fantasi",
+          dur: "Tanpa Batas",
+          text: "Ini adalah salah satu momen lucu kita saat kita bersama, jangan pernah lupain yaa.",
+        },
+        s1: {
+          img: "images/cintakasih.png",
+          title: "Cinta Kasih",
+          match: "100% Cocok",
+          year: "Kesayangan",
+          dur: "Selamanya",
+          text: "Di balik setiap senyummu ada aku yang selalu mendukungmu. Aku adalah penonton paling setia dalam pertunjukan hidupmu — selalu bertepuk tangan, bahkan di balik layar. Hari ini mereka bersatu untuk merayakan kamu!",
+        },
+        s2: {
+          img: "images/kehangatan.png",
+          title: "Happy Birthday Song",
+          match: "100% Cocok",
+          year: "Musik",
+          dur: "Lagu Terbaik",
+          text: "Aku adalah kenyamanan dan kehangatan yang selalu ada disisimu.",
+        },
+        q1: {
+          img: "images/wahana.png",
+          title: "Wahana Bermain",
+          match: "95% Cocok",
+          year: "Adrenalin",
+          dur: "Proses Tiada Henti",
+          text: "Salah satu wahan yang menjadi awal dari kisah cinta kita.",
+        },
+        q2: {
+          img: "images/goguma.png",
+          title: "Kebahagiaan Sejati",
+          match: "100% Cocok",
+          year: "Kebahagiaan",
+          dur: "Tanpa Batas Waktu",
+          text: "Kebahagiaan sejati adalah ketika kamu bisa tersenyum bukan karena semuanya sempurna, tapi karena kamu memilih untuk bersyukur atas semua yang kamu miliki. Semoga hidupmu selalu dipenuhi kebahagiaan yang nyata!",
+        },
+        q3: {
+          img: "images/haribaru.png",
+          title: "Hari Baru Yang Indah",
+          match: "98% Cocok",
+          year: "Alam",
+          dur: "Setiap Hari",
+          text: "Setiap pagi adalah kesempatan baru untuk menjadi lebih baik dari hari sebelumnya. Di hari ulang tahunmu ini, semoga setiap pagi yang kamu sambut membawa harapan dan keindahan baru dalam hidupmu.",
+        },
+        q4: {
+          img: "images/hadiah.png",
+          title: "Hadiah Tak Terduga",
+          match: "99% Cocok",
+          year: "Kejutan",
+          dur: "Momen Tak Terlupakan",
+          text: "Kadang hadiah terbaik bukan yang dibungkus kertas kado, tapi tawa yang tulus, pelukan hangat, dan waktu berharga bersama orang-orang tersayang. Semoga hari ini kamu mendapat banyak hadiah dari segala penjuru!",
+        },
+      };
+
+      function openModal(key) {
+        const d = modals[key];
+        if (!d) return;
+        document.getElementById("modal-img").src = d.img;
+        document.getElementById("modal-title").textContent = d.title;
+        document.getElementById("modal-match").textContent = d.match;
+        document.getElementById("modal-year").textContent = d.year;
+        document.getElementById("modal-dur").textContent = d.dur;
+        document.getElementById("modal-text").textContent = d.text;
+        document.getElementById("modal").classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+      function closeModal() {
+        document.getElementById("modal").classList.remove("open");
+        document.body.style.overflow = "";
+      }
+      function closeModalOutside(e) {
+        if (e.target === document.getElementById("modal")) closeModal();
+      }
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeModal();
+      });
+
+      const canvas = document.getElementById("confetti-canvas");
+      const ctx = canvas.getContext("2d");
+      let particles = [];
+      let animating = false;
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      resizeCanvas();
+      window.addEventListener("resize", resizeCanvas);
+
+      function createParticle() {
+        const colors = [
+          "#E50914",
+          "#FFFFFF",
+          "#FFD700",
+          "#FF69B4",
+          "#00FF7F",
+          "#00BFFF",
+          "#FF8C00",
+        ];
+        return {
+          x: Math.random() * canvas.width,
+          y: -10,
+          vx: (Math.random() - 0.5) * 4,
+          vy: Math.random() * 3 + 2,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          size: Math.random() * 8 + 4,
+          angle: Math.random() * Math.PI * 2,
+          spin: (Math.random() - 0.5) * 0.2,
+          life: 1,
+          shape: Math.random() > 0.5 ? "rect" : "circle",
+        };
+      }
+      function launchConfetti() {
+        for (let i = 0; i < 150; i++)
+          setTimeout(() => particles.push(createParticle()), i * 12);
+        if (!animating) animateConfetti();
+      }
+      function animateConfetti() {
+        animating = true;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles = particles.filter(
+          (p) => p.y < canvas.height + 20 && p.life > 0,
+        );
+        for (const p of particles) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.angle += p.spin;
+          p.vy += 0.05;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.angle);
+          ctx.globalAlpha = p.life;
+          ctx.fillStyle = p.color;
+          if (p.shape === "rect")
+            ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
+          else {
+            ctx.beginPath();
+            ctx.arc(0, 0, p.size / 2, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+        if (particles.length > 0) requestAnimationFrame(animateConfetti);
+        else {
+          animating = false;
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+
+      const BIRTH_MONTH = 6;
+      const BIRTH_DAY = 26;
+
+      function getNextBirthday() {
+        const now = new Date();
+        const todayStart = new Date(
+          now.getFullYear(),
+          now.getMonth(),
+          now.getDate(),
+        );
+        let target = new Date(
+          now.getFullYear(),
+          BIRTH_MONTH - 1,
+          BIRTH_DAY,
+          0,
+          0,
+          0,
+          0,
+        );
+        if (target < todayStart)
+          target = new Date(
+            now.getFullYear() + 1,
+            BIRTH_MONTH - 1,
+            BIRTH_DAY,
+            0,
+            0,
+            0,
+            0,
+          );
+        return target;
+      }
+
+      function updateCountdown() {
+        const now = new Date();
+        const target = getNextBirthday();
+        const diff = target - now;
+
+        const dEl = document.getElementById("cd-d"),
+          hEl = document.getElementById("cd-h"),
+          mEl = document.getElementById("cd-m"),
+          sEl = document.getElementById("cd-s");
+        const titleEl = document.querySelector(".countdown-title");
+        const yearBadge = document.querySelector(".hero-meta .year");
+        if (yearBadge) yearBadge.textContent = target.getFullYear();
+
+        if (diff <= 0) {
+          [dEl, hEl, mEl, sEl].forEach((el) => (el.textContent = "00"));
+          if (titleEl) titleEl.textContent = "🎉 Selamat Ulang Tahun! 🎉";
+          return;
+        }
+        if (titleEl) titleEl.textContent = "Menuju Hari Spesialmu";
+
+        const totalSeconds = Math.floor(diff / 1000);
+        dEl.textContent = String(Math.floor(totalSeconds / 86400)).padStart(
+          2,
+          "0",
+        );
+        hEl.textContent = String(
+          Math.floor((totalSeconds % 86400) / 3600),
+        ).padStart(2, "0");
+        mEl.textContent = String(
+          Math.floor((totalSeconds % 3600) / 60),
+        ).padStart(2, "0");
+        sEl.textContent = String(totalSeconds % 60).padStart(2, "0");
+      }
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      const navbar = document.getElementById("navbar");
+      const progressBar = document.getElementById("progress-bar");
+      window.addEventListener("scroll", () => {
+        navbar.classList.toggle("scrolled", window.scrollY > 60);
+        const docH = document.documentElement.scrollHeight - window.innerHeight;
+        progressBar.style.width =
+          (docH > 0 ? (window.scrollY / docH) * 100 : 0) + "%";
+      });
+      const obs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("visible");
+              obs.unobserve(e.target);
+            }
+          });
+        },
+        { threshold: 0.12 },
+      );
+      document.querySelectorAll(".reveal").forEach((r) => obs.observe(r));
+      setTimeout(() => launchConfetti(), 3500);
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+      function timeAgo(ts) {
+        if (!ts) return "";
+        const diff = Date.now() - ts;
+        const sec = Math.floor(diff / 1000);
+        if (sec < 60) return "baru saja";
+        const min = Math.floor(sec / 60);
+        if (min < 60) return min + " menit lalu";
+        const hr = Math.floor(min / 60);
+        if (hr < 24) return hr + " jam lalu";
+        const day = Math.floor(hr / 24);
+        if (day < 30) return day + " hari lalu";
+        return new Date(ts).toLocaleDateString("id-ID");
+      }
+    </script>
+
+    <!-- FIREBASE COMPAT SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+    <script>
+      const firebaseConfig = {
+        apiKey: "AIzaSyAxQ1kBpCLGQOkduLGUmGW6at-b4vBakek",
+        authDomain: "birthflix-guestbook.firebaseapp.com",
+        projectId: "birthflix-guestbook",
+        storageBucket: "birthflix-guestbook.firebasestorage.app",
+        messagingSenderId: "729608090319",
+        appId: "1:729608090319:web:dcf163d6bd87c5bc42fdba",
+      };
+
+      firebase.initializeApp(firebaseConfig);
+      const db = firebase.firestore();
+      const wishesCollection = db.collection("wishes");
+
+      // ==========================================
+      // 2. ANTI-SPAM & FUNGSI KIRIM UCAPAN
+      // ==========================================
+      window.submitWish = async function () {
+        const name = document.getElementById("wish-name").value.trim();
+        const text = document.getElementById("wish-text").value.trim();
+        const honeypot = document.getElementById("wish-website").value.trim(); // Cek bot
+
+        if (honeypot !== "") {
+          // Jika kolom tersembunyi diisi, berarti bot. Pura-pura sukses tapi jangan simpan.
+          return;
+        }
+
+        if (!name || !text) {
+          alert("Isi nama dan ucapanmu dulu ya! 😊");
+          return;
+        }
+
+        // Rate Limiting: Maksimal 1x kirim per 30 detik per device
+        const lastSubmit = localStorage.getItem("lastWishSubmit");
+        if (lastSubmit) {
+          const diff = Date.now() - parseInt(lastSubmit);
+          if (diff < 30000) {
+            alert(
+              "Sabar ya, tunggu " +
+                Math.ceil((30000 - diff) / 1000) +
+                " detik lagi sebelum kirim ucapan baru.",
+            );
+            return;
+          }
+        }
+
+        try {
+          await wishesCollection.add({
+            name: name,
+            text: text,
+            likes: 0, // Inisialisasi jumlah like
+            time: firebase.firestore.FieldValue.serverTimestamp(),
+          });
+
+          localStorage.setItem("lastWishSubmit", Date.now().toString());
+          document.getElementById("wish-name").value = "";
+          document.getElementById("wish-text").value = "";
+          launchConfetti();
+        } catch (e) {
+          console.error("Gagal mengirim:", e);
+          alert("Gagal mengirim ucapan. Cek koneksi internetmu dan coba lagi.");
+        }
+      };
+
+      // ==========================================
+      // 3. FUNGSI LIKE
+      // ==========================================
+      window.likeWish = async function (docId, btn) {
+        // Cek apakah user sudah pernah like ucapan ini di perangkat ini
+        const likedWishes = JSON.parse(
+          localStorage.getItem("likedWishes") || "[]",
+        );
+        if (likedWishes.includes(docId)) {
+          alert("Kamu sudah menyukai ucapan ini! ❤️");
+          return;
+        }
+
+        try {
+          // Update field 'likes' di Firebase (+1)
+          await wishesCollection.doc(docId).update({
+            likes: firebase.firestore.FieldValue.increment(1),
+          });
+
+          // Tandai di localStorage bahwa user sudah like
+          likedWishes.push(docId);
+          localStorage.setItem("likedWishes", JSON.stringify(likedWishes));
+
+          // Ubah warna tombol jadi merah (opsional, karena UI akan otomatis terupdate via onSnapshot)
+        } catch (e) {
+          console.error("Gagal like:", e);
+          alert("Gagal menyukai ucapan. Coba lagi.");
+        }
+      };
+
+      // TAMPILKAN UCAPAN SECARA REAL-TIME
+      wishesCollection.orderBy("time", "desc").onSnapshot(
+        (snapshot) => {
+          const listEl = document.getElementById("wishes-list");
+          const likedWishes = JSON.parse(
+            localStorage.getItem("likedWishes") || "[]",
+          ); // Ambil data like dari localStorage
+
+          if (snapshot.empty) {
+            listEl.innerHTML =
+              '<p style="text-align:center;color:#999;">Belum ada ucapan. Jadilah yang pertama!</p>';
+            return;
+          }
+
+          listEl.innerHTML = snapshot.docs
+            .map((doc) => {
+              const w = doc.data();
+              const docId = doc.id;
+              const timeStr = w.time
+                ? timeAgo(w.time.toDate().getTime())
+                : "baru saja";
+              const likes = w.likes || 0; // Default 0 jika data lama belum punya field likes
+              const isLiked = likedWishes.includes(docId); // Cek apakah sudah di-like
+
+              return `
+            <div class="wish-card">
+              <div class="wish-name">
+                🎈 ${escapeHtml(w.name)}
+                <span class="wish-time">${timeStr}</span>
+              </div>
+              <div class="wish-text">${escapeHtml(w.text)}</div>
+              <div class="wish-actions">
+                <button class="like-btn ${isLiked ? "liked" : ""}" onclick="likeWish('${docId}', this)">
+                  ${isLiked ? "❤️" : "🤍"} <span class="like-count">${likes}</span>
+                </button>
+              </div>
+            </div>`;
+            })
+            .join("");
+        },
+        (error) => {
+          console.error("Gagal memuat snapshot:", error);
+          document.getElementById("wishes-list").innerHTML =
+            '<p style="text-align:center;color:red;">Gagal memuat ucapan. Periksa Console (F12) untuk detail.</p>';
+        },
+      );
+    </script>
+  </body>
+</html>
