@@ -1,0 +1,23 @@
+# Jury / QA artifacts
+.jury/
+.shots/
+
+# Local backups
+backup/
+
+# Dependencies & build caches
+node_modules/
+.vercel/
+.cache/
+
+# Environment & secrets
+.env
+.env.*
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+.vscode/
+.idea/
